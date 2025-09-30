@@ -1,0 +1,56 @@
+
+<div class="mt-4">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">Add Purchase Record</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="purchaseForm">
+
+                        
+
+
+
+
+
+                          
+                            <div class="mb-3">
+                                <label for="productName" class="form-label">Product Name <span class="text-danger">*</span></label>
+                                 <select [(ngModel)]=new_purchase_data.Product_id  class="form-select" id="category" name="category" required >
+                                    <option value="">Choose a category...</option>
+                                    
+                                    <option *ngFor="let Product of Products" value="{{Product.Product_id}}">
+                                        {{  Product.Product_name }}
+                                   
+                                </select>
+                            </div>
+
+                             
+                            <div class="mb-3">
+                                <label for="quantityAdded" class="form-label">Quantity Added <span class="text-danger">*</span></label>
+                                <input [(ngModel)]=new_purchase_data.Quantity_added type="number" class="form-control" id="quantityAdded" name="quantityAdded" 
+                                       placeholder="Enter quantity" min="1" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="supplierName" class="form-label">Supplier Name <span class="text-danger">*</span></label>
+                                <input [(ngModel)]=new_purchase_data.Supplier_name  type="text" class="form-control" id="supplierName" name="supplierName" 
+                                       placeholder="Enter supplier name" required>
+                            </div>
+
+                             
+                            <div class="d-grid">
+                                <button (click)=onsubmit() type="submit" class="btn btn-success btn-lg">
+                                    <i class="bi bi-plus-circle me-2"></i>Add Purchase Record
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

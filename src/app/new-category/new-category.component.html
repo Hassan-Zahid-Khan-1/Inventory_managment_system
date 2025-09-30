@@ -1,0 +1,30 @@
+<div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0">Add New Category</h4>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="mb-3">
+                                <label for="categoryName" class="form-label">Category Name</label>
+                                <input 
+                                [(ngModel)]="Category.Category_name"
+                                    type="text" 
+                                    class="form-control" 
+                                    id="categoryName" 
+                                    name="categoryName"
+                                    placeholder="enter new category name"
+                                    required
+                                >
+                            </div>
+                            <div class="d-grid">
+                                <button (click)="onSubmit()" type="submit" class="btn btn-success">Add Category</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

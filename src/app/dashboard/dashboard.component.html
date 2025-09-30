@@ -1,0 +1,131 @@
+<div class="d-flex vh-100">
+    <!-- Converted sidebar to Bootstrap layout -->
+   <!-- Sidebar -->
+        <div class="d-flex flex-column bg-light border-end" style="width: 16rem;">
+            <div class="d-flex align-items-center h-16 border-bottom px-4 py-3">
+                <i data-lucide="package" class="fs-4 text-success"></i>
+                <span class="ms-2 fs-5 fw-semibold">IMS</span>
+            </div>
+            <nav class="flex-fill px-3 py-4">
+                <div class="list-group list-group-flush">
+                    <a href="dashboard.html" class="list-group-item list-group-item-action bg-success active  border-0" routerLink="/dashboard">
+                        <i data-lucide="home" class="me-3"></i> Dashboard
+                    </a>
+                    <a href="products.html" class="list-group-item list-group-item-action border-0" routerLink="/products">
+                        <i data-lucide="package" class="me-3"></i> Products
+                    </a>
+                    <a  class="list-group-item list-group-item-action border-0" routerLink="/category">
+                        <i data-lucide="folder-open" class="me-3"></i> Categories
+                    </a>
+                    <a href="sales.html" class="list-group-item list-group-item-action border-0" routerLink="/sales">
+                        <i data-lucide="bar-chart-3" class="me-3"></i> Sales
+                    </a>
+                    <a href="purchases.html" class="list-group-item list-group-item-action border-0" routerLink="/purchase">
+                        <i data-lucide="shopping-cart" class="me-3"></i> Purchases
+                    </a>
+                    <a href="users.html" class="list-group-item list-group-item-action border-0">
+                        <i data-lucide="users" class="me-3"></i> Users
+                    </a>
+                </div>
+            </nav>
+            <div class="border-top p-3">
+                <a (click)="signout()" class="btn btn-light w-100 text-start">
+                    <i data-lucide="log-out" class="me-3"></i> Sign Out
+                </a>
+            </div>
+        </div>
+    <!-- Converted main content to Bootstrap layout -->
+    <main class="flex-grow-1 overflow-auto">
+        <div class="p-4">
+            <div class="mb-4">
+                <h1 class="display-5 fw-bold">Dashboard</h1>
+                <p class="text-muted">Welcome to your inventory management system</p>
+            </div>
+
+            <!-- Converted stats cards to Bootstrap grid -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="card-subtitle text-muted">Total Products</h6>
+                                <i data-lucide="package" class="text-muted" style="width: 16px; height: 16px;"></i>
+                            </div>
+                            <h2 class="card-title fw-bold">{{data.product_count}}</h2>
+                            <small class="text-muted">Active inventory items</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="card-subtitle text-muted">Total Sales</h6>
+                                <i data-lucide="bar-chart-3" class="text-muted" style="width: 16px; height: 16px;"></i>
+                            </div>
+                            <h2 class="card-title fw-bold">{{data.sales_count}}</h2>
+                            <small class="text-muted">Items sold this month</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="card-subtitle text-muted">Total Purchases</h6>
+                                <i data-lucide="shopping-cart" class="text-muted" style="width: 16px; height: 16px;"></i>
+                            </div>
+                            <h2 class="card-title fw-bold">{{data.purchase_count}}</h2>
+                           
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Converted quick actions and recent activity to Bootstrap cards -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-white">
+                            <h5 class="card-title mb-1">Quick Actions</h5>
+                            <small class="text-muted">Common tasks to get you started</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <div class="d-flex justify-content-between align-items-center p-3 border rounded cursor-pointer" onclick="window.location.href='products.html'" style="cursor: pointer;">
+                                    <div >
+                                        
+                                        <div class="fw-medium">Add New Product</div>
+                                        <a   class="text-muted" routerLink="/products">Add items to your inventory</a>
+                                       
+                                    </div>
+                                    <i data-lucide="package" class="text-primary" style="width: 20px; height: 20px;"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center p-3 border rounded cursor-pointer" onclick="window.location.href='sales.html'" style="cursor: pointer;">
+                                    <div>
+                                        <div class="fw-medium">Record Sale</div>
+                                        <small class="text-muted">Track your sales transactions</small>
+                                    </div>
+                                    <i data-lucide="bar-chart-3" class="text-primary" style="width: 20px; height: 20px;"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center p-3 border rounded cursor-pointer" onclick="window.location.href='purchases.html'" style="cursor: pointer;">
+                                    <div>
+                                        <div class="fw-medium">Add Purchase</div>
+                                        <small class="text-muted">Record inventory purchases</small>
+                                    </div>
+                                    <i data-lucide="shopping-cart" class="text-primary" style="width: 20px; height: 20px;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+               
+            </div>
+        </div>
+    </main>
+</div>
+

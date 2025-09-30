@@ -1,0 +1,10 @@
+.custom-green {
+  background-color: #28a745;   /* Bootstrap green */
+  color: white;
+  border: none;
+  cursor: pointer;             /* makes pointer appear */
+}
+
+.custom-green:hover {
+  background-color: #218838;   /* darker green on hover */
+}

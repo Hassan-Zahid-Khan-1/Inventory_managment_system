@@ -1,0 +1,89 @@
+<body class="d-flex flex-column vh-100">
+    <div class="d-flex flex-row h-100">
+        <!-- Sidebar -->
+        <div class="d-flex flex-column bg-light border-end" style="width: 16rem;">
+            <div class="d-flex align-items-center h-16 border-bottom px-4 py-3">
+                <i data-lucide="package" class="fs-4 text-success"></i>
+                <span class="ms-2 fs-5 fw-semibold">IMS</span>
+            </div>
+          <nav class="flex-fill px-3 py-4">
+                <div class="list-group list-group-flush">
+                    <a href="dashboard.html" class="list-group-item list-group-item-action border-0" routerLink="/dashboard">
+                        <i data-lucide="home" class="me-3"></i> Dashboard
+                    </a>
+                    <a href="products.html" class="list-group-item list-group-item-action border-0" routerLink="/products">
+                        <i data-lucide="package" class="me-3"></i> Products
+                    </a>
+                    <a  class="list-group-item list-group-item-action border-0" routerLink="/category">
+                        <i data-lucide="folder-open" class="me-3"></i> Categories
+                    </a>
+                    <a href="sales.html" class="list-group-item list-group-item-action active bg-success border-0" routerLink="/sales">
+                        <i data-lucide="bar-chart-3" class="me-3"></i> Sales
+                    </a>
+                    <a href="purchases.html" class="list-group-item list-group-item-action border-0" routerLink="/purchase">
+                        <i data-lucide="shopping-cart" class="me-3"></i> Purchases
+                    </a>
+                    <a href="users.html" class="list-group-item list-group-item-action border-0">
+                        <i data-lucide="users" class="me-3"></i> Users
+                    </a>
+                </div>
+            </nav>
+            <div class="border-top p-3">
+                <a (click)="signout()" class="btn btn-light w-100 text-start">
+                    <i data-lucide="log-out" class="me-3"></i> Sign Out
+                </a>
+            </div>
+        </div>
+        <!-- Main Content -->
+        <main class="flex-fill overflow-auto">
+            <div class="container-fluid p-4">
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="display-6 fw-bold">Sales</h1>
+                            <p class="text-muted">Record and track your sales transactions</p>
+                        </div>
+                        <a routerLink="/new_sale" class="btn btn-success">
+                            <i data-lucide="plus" class="me-2"></i> Record Sale
+                        </a>
+                    </div>
+                </div>
+
+                
+
+                <div class="card">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Recent Sales</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Total</th>
+                                    <th>Customer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                               <tr *ngFor="let sale of sales">
+  <td>{{ sale.Sale_date }}</td>
+  <td>{{ sale.Product_name }}</td>
+  <td>{{ sale.Quantity_sold }}</td>
+  <td>${{ sale.Price }}</td>
+  <td class="fw-medium">${{ sale.Total_price }}</td>
+  <td>{{ sale.Customer_name }}</td>
+</tr>
+                               
+                              
+                                
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>

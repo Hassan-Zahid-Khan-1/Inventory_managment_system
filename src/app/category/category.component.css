@@ -1,0 +1,5 @@
+
+.nav-link.active {
+    color: white !important;          /* Text color */
+    background-color: green !important; /* Background color */
+}

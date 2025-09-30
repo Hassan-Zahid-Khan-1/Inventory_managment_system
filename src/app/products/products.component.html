@@ -1,0 +1,113 @@
+
+<div  class="d-flex flex-column vh-100">
+    <div class="d-flex flex-row h-100">
+         <!-- Sidebar -->
+        <div class="d-flex flex-column bg-light border-end" style="width: 16rem;">
+            <div class="d-flex align-items-center h-16 border-bottom px-4 py-3">
+                <i data-lucide="package" class="fs-4 text-success"></i>
+                <span class="ms-2 fs-5 fw-semibold">IMS</span>
+            </div>
+            <nav class="flex-fill px-3 py-4">
+                <div class="list-group list-group-flush">
+                    <a href="dashboard.html" class="list-group-item list-group-item-action   border-0" routerLink="/dashboard">
+                        <i data-lucide="home" class="me-3"></i> Dashboard
+                    </a>
+                    <a href="products.html" class="list-group-item list-group-item-action bg-success active border-0" routerLink="/products">
+                        <i data-lucide="package" class="me-3"></i> Products
+                    </a>
+                    <a  class="list-group-item list-group-item-action border-0" routerLink="/category">
+                        <i data-lucide="folder-open" class="me-3"></i> Categories
+                    </a>
+                    <a href="sales.html" class="list-group-item list-group-item-action border-0" routerLink="/sales">
+                        <i data-lucide="bar-chart-3" class="me-3"></i> Sales
+                    </a>
+                    <a href="purchases.html" class="list-group-item list-group-item-action border-0" routerLink="/purchase">
+                        <i data-lucide="shopping-cart" class="me-3"></i> Purchases
+                    </a>
+                    <a href="users.html" class="list-group-item list-group-item-action border-0">
+                        <i data-lucide="users" class="me-3"></i> Users
+                    </a>
+                </div>
+            </nav>
+            <div class="border-top p-3">
+                <a (click)="signout()" class="btn btn-light w-100 text-start">
+                    <i data-lucide="log-out" class="me-3"></i> Sign Out
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-fill overflow-auto">
+            <div class="container-fluid p-4">
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="display-6 fw-bold">Products</h1>
+                            <p class="text-muted">Manage your inventory products</p>
+                        </div>
+                        <a class="btn btn-success" routerLink="/new">
+                            <i data-lucide="plus" class="me-2"></i> Add Product
+                        </a>
+                    </div>
+                    
+                </div>
+
+                      
+
+                <!-- Products Table -->
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                            
+                                   
+                                    
+                                  
+ 
+
+                                <tr *ngFor="let product of products; let i = index">
+                                   <td>{{ product.Product_name }}</td>
+                                   <td>{{ product.Category_name }}</td> 
+                                   <td>${{ product.Price }}</td>
+                                    <td>{{ product.Stock_quantity }}</td>
+                                    <td>
+      <span class="badge"
+            [ngClass]="product.Stock_quantity > 0 ? 'bg-success' : 'bg-danger'">
+        {{ product.Stock_quantity > 0 ? 'In Stock' : 'Out of Stock' }}
+      </span>
+    </td>
+                            <td>
+                                        <div class="btn-group" role="group">
+                                            <button class="btn btn-sm btn-outline-secondary">
+                                                <i data-lucide="edit">Edit</i>
+                                            </button>
+                                            <button (click)="delete_product(product.Product_id) "
+                                             class="btn btn-sm btn-outline-danger">
+                                                <i data-lucide="trash-2">Delete</i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                               
+                            </tbody>
+                        </table>
+                        
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    </div>
+   
